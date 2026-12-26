@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 from agno.agent import Agent
 from agno.models.groq import Groq
-from agno.db.sqlite import SqliteDb
+from agno.db.postgres import PostgresDb
 
 # --------------------------------
 # Configuration
@@ -31,9 +31,12 @@ if not GROQ_API_KEY:
 
 os.makedirs("data", exist_ok=True)
 
-db = SqliteDb(
-    db_file="data/assistant.db"
+DATABASE_URL = (
+    st.secrets.get("DATABASE_URL")
+    or os.getenv("DATABASE_URL")
 )
+
+db = PostgresDb(db_url=DATABASE_URL)
 
 # --------------------------------
 # Create AI Agent
