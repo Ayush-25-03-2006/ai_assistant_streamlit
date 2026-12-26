@@ -1,5 +1,7 @@
+
 streamlit
 agno
 groq
-PyGithub
 python-dotenv
+sqlalchemy
+psycopg[binary]

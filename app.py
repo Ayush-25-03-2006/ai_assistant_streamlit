@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from agno.agent import Agent
 from agno.models.groq import Groq
 from agno.db.postgres import PostgresDb
+from sqlalchemy import create_engine
 
 # --------------------------------
 # Configuration
