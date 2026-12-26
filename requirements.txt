@@ -1,7 +1,7 @@
-
 streamlit
 agno
 groq
 python-dotenv
 sqlalchemy
+greenlet
 psycopg[binary]
